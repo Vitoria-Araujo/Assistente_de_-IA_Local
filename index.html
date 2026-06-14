@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Assistente de IA Local</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Assistente de IA Local</h1>
+      <p>Chat local usando Ollama e Phi-3</p>
+    </header>
+
+    <section class="upload-area">
+  <h2>Carregar PDF</h2>
+
+  <input
+    type="file"
+    id="pdfInput"
+    accept="application/pdf"
+  />
+
+  <p id="pdfStatus">Nenhum PDF carregado.</p>
+
+  
+</section>
+
+    <section id="chat" class="chat">
+      <div class="message bot">
+        Olá! Eu sou seu assistente local. Faça uma pergunta.
+      </div>
+    </section>
+
+    <form id="chatForm" class="input-area">
+      <input
+        type="text"
+        id="userInput"
+        placeholder="Digite sua pergunta..."
+        autocomplete="off"
+        required
+      />
+
+      <button type="submit">Enviar</button>
+    </form>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
