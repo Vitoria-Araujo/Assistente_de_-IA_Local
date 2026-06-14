@@ -34,7 +34,13 @@ def transcrever_audio():
         arquivo.save(caminho_audio)
 
     try:
-        resultado = modelo.transcribe(caminho_audio, language="pt")
+        resultado = modelo.transcribe(
+            caminho_audio,
+            language="pt",
+            fp16=False,
+            temperature=0
+        )
+
         texto = resultado["text"]
 
         return jsonify({
@@ -51,6 +57,51 @@ def transcrever_audio():
     finally:
         if os.path.exists(caminho_audio):
             os.remove(caminho_audio)
+
+
+@app.route("/transcrever-video", methods=["POST"])
+def transcrever_video():
+    if "video" not in request.files:
+        return jsonify({"erro": "Nenhum arquivo de vídeo enviado."}), 400
+
+    arquivo = request.files["video"]
+
+    if arquivo.filename == "":
+        return jsonify({"erro": "Nome do arquivo inválido."}), 400
+
+    extensao = os.path.splitext(arquivo.filename)[1].lower()
+
+    if extensao != ".mp4":
+        return jsonify({"erro": "Envie apenas arquivos de vídeo no formato .mp4."}), 400
+
+    with tempfile.NamedTemporaryFile(delete=False, suffix=extensao) as arquivo_temp:
+        caminho_video = arquivo_temp.name
+        arquivo.save(caminho_video)
+
+    try:
+        resultado = modelo.transcribe(
+            caminho_video,
+            language="pt",
+            fp16=False,
+            temperature=0
+        )
+
+        texto = resultado["text"]
+
+        return jsonify({
+            "mensagem": "Vídeo transcrito com sucesso.",
+            "texto": texto
+        })
+
+    except Exception as erro:
+        return jsonify({
+            "erro": "Erro ao transcrever o vídeo.",
+            "detalhes": str(erro)
+        }), 500
+
+    finally:
+        if os.path.exists(caminho_video):
+            os.remove(caminho_video)
 
 
 if __name__ == "__main__":

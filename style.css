@@ -59,7 +59,7 @@ header p {
   font-weight: 700;
 }
 
-/* ÁREAS DE UPLOAD: PDF E ÁUDIO */
+/* ÁREAS DE UPLOAD: PDF, ÁUDIO E VÍDEO */
 .upload-area {
   background: #fff0f8;
   border: 2px dashed #ff8ac2;
@@ -83,7 +83,8 @@ header p {
 }
 
 #pdfStatus,
-#audioStatus {
+#audioStatus,
+#videoStatus {
   margin-bottom: 0;
   color: #7a4b7d;
   font-weight: 700;
@@ -96,6 +97,15 @@ header p {
 
 .audio-area h2 {
   color: #7c3aed;
+}
+
+.video-area {
+  border-color: #ff4fa3;
+  background: #ffe3f1;
+}
+
+.video-area h2 {
+  color: #c2185b;
 }
 
 /* ÁREA DO CHAT */
