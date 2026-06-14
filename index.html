@@ -8,26 +8,42 @@
 
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
   <main class="container">
     <header>
-      <h1>Assistente de IA Local</h1>
-      <p>Chat local usando Ollama e Phi-3</p>
+      <div class="title-box">
+        <span class="bot-icon">🤖</span>
+        <div>
+          <h1>Assistente de IA Local</h1>
+          <p>Chat local usando Ollama, Phi-3, PDF e Áudio</p>
+        </div>
+      </div>
     </header>
 
     <section class="upload-area">
-  <h2>Carregar PDF</h2>
+      <h2>Carregar PDF</h2>
 
-  <input
-    type="file"
-    id="pdfInput"
-    accept="application/pdf"
-  />
+      <input
+        type="file"
+        id="pdfInput"
+        accept="application/pdf"
+      />
 
-  <p id="pdfStatus">Nenhum PDF carregado.</p>
+      <p id="pdfStatus">Nenhum PDF carregado.</p>
+    </section>
 
-  
-</section>
+    <section class="upload-area audio-area">
+      <h2>Carregar Áudio</h2>
+
+      <input
+        type="file"
+        id="audioInput"
+        accept="audio/mp3,audio/mpeg,audio/wav,audio/mp4,video/mp4"
+      />
+
+      <p id="audioStatus">Nenhum áudio carregado.</p>
+    </section>
 
     <section id="chat" class="chat">
       <div class="message bot">
@@ -47,6 +63,7 @@
       <button type="submit">Enviar</button>
     </form>
   </main>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="script.js"></script>
 </body>

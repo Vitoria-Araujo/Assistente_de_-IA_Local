@@ -56,9 +56,49 @@ header p {
   margin-top: 12px;
   color: #7a4b7d;
   font-size: 1.1rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
+/* ÁREAS DE UPLOAD: PDF E ÁUDIO */
+.upload-area {
+  background: #fff0f8;
+  border: 2px dashed #ff8ac2;
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.upload-area h2 {
+  margin-top: 0;
+  color: #d81b60;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.upload-area input {
+  margin-top: 8px;
+  font-weight: 700;
+  color: #5b2140;
+}
+
+#pdfStatus,
+#audioStatus {
+  margin-bottom: 0;
+  color: #7a4b7d;
+  font-weight: 700;
+}
+
+.audio-area {
+  border-color: #b56dff;
+  background: #f6ebff;
+}
+
+.audio-area h2 {
+  color: #7c3aed;
+}
+
+/* ÁREA DO CHAT */
 .chat {
   height: 420px;
   overflow-y: auto;
@@ -96,6 +136,7 @@ header p {
   border: 2px solid #ff9dc7;
 }
 
+/* CAMPO DE DIGITAÇÃO */
 .input-area {
   display: flex;
   gap: 10px;
@@ -121,7 +162,7 @@ header p {
 .input-area button {
   padding: 14px 22px;
   background: linear-gradient(135deg, #ff4fa3, #c157ff);
-  color: rgb(8, 1, 1);
+  color: white;
   border: none;
   border-radius: 12px;
   cursor: pointer;
@@ -139,6 +180,7 @@ header p {
   transform: translateY(0);
 }
 
+/* RESPONSIVO */
 @media (max-width: 600px) {
   .container {
     padding: 18px;
@@ -159,31 +201,4 @@ header p {
   .message {
     max-width: 100%;
   }
-  .upload-area {
-  background: #fff0f8;
-  border: 2px dashed #ff8ac2;
-  border-radius: 18px;
-  padding: 18px;
-  margin-bottom: 18px;
-  text-align: center;
-}
-
-.upload-area h2 {
-  margin-top: 0;
-  color: #d81b60;
-  font-size: 1.3rem;
-  font-weight: 800;
-}
-
-.upload-area input {
-  margin-top: 8px;
-  font-weight: 700;
-  color: #5b2140;
-}
-
-#pdfStatus {
-  margin-bottom: 0;
-  color: #7a4b7d;
-  font-weight: 700;
-}
 }
